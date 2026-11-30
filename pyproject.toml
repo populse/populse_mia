@@ -70,6 +70,7 @@ version = {attr = "populse_mia.info.__version__"}
 
 [tool.black]
 line-length = 79
+target-version = ['py310']
 include = '\.pyi?$'
 exclude = '''
 /(

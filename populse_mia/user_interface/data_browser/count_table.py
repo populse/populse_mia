@@ -55,8 +55,9 @@ Example Workflow:
 
 import operator
 import os
+from collections.abc import Callable
 from functools import reduce
-from typing import Any, Callable
+from typing import Any
 
 # PyQt5 import
 import PyQt5.QtCore as QtCore
