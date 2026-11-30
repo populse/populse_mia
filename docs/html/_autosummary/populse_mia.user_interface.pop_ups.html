@@ -5,17 +5,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>populse_mia.user_interface.pop_ups &#8212; populse_mia 3.0.0-dev+02f94ee5 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=f63d8bfa" />
+    <title>populse_mia.user_interface.pop_ups &#8212; populse_mia 3.0.0-dev+95368269 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=47202671" />
     <link rel="stylesheet" type="text/css" href="../_static/haiku.css?v=fce32b03" />
-    <script src="../_static/documentation_options.js?v=414df962"></script>
+    <script src="../_static/documentation_options.js?v=f7e85d30"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" /> 
   </head><body>
       <div class="header" role="banner"><h1 class="heading"><a href="../index.html">
-          <span>populse_mia 3.0.0-dev+02f94ee5 documentation</span></a></h1>
+          <span>populse_mia 3.0.0-dev+95368269 documentation</span></a></h1>
         <h2 class="heading"><span>populse_mia.user_interface.pop_ups</span></h2>
       </div>
       <div class="topnav" role="navigation" aria-label="Top">
@@ -1182,7 +1182,7 @@ of the platform-native file dialog.</p>
 <dt class="sig sig-object py" id="populse_mia.user_interface.pop_ups.PopUpOpenProject.get_filename">
 <span class="sig-name descname"><span class="pre">get_filename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_name_tuple</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/populse_mia/user_interface/pop_ups.html#PopUpOpenProject.get_filename"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#populse_mia.user_interface.pop_ups.PopUpOpenProject.get_filename" title="Link to this definition">¶</a></dt>
 <dd><p>Process the selected directory and emit signal if valid.</p>
-<p>Sets the path, name, and relative_path attributes based on the selected
+<p>Sets the path, name, and abs_path attributes based on the selected
 directory. If the directory exists, emits signal_create_project.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1224,8 +1224,6 @@ clicked.</p></li>
 <li><p>browse_spm_standalone: Called when spm standalone browse button
 is clicked.</p></li>
 <li><p>change_admin_psswd: Method to change the admin password.</p></li>
-<li><p>control_checkbox_toggled: Check before changing controller
-version.</p></li>
 <li><p>create_afni_group: Create the AFNI group box.</p></li>
 <li><p>create_ants_group: Create the ANTS group box.</p></li>
 <li><p>create_appearance_tab: Create the ‘Appearance’ tab.</p></li>
@@ -1400,12 +1398,6 @@ is disabled.</p></li>
 <dd class="field-odd"><p><strong>status</strong> (<a class="reference external" href="https://docs.python.org/3.10/library/stdtypes.html#str" title="(in Python v3.10)"><em>str</em></a>) – Initial status message to display in the dialog.</p>
 </dd>
 </dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="populse_mia.user_interface.pop_ups.PopUpPreferences.control_checkbox_toggled">
-<span class="sig-name descname"><span class="pre">control_checkbox_toggled</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/populse_mia/user_interface/pop_ups.html#PopUpPreferences.control_checkbox_toggled"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#populse_mia.user_interface.pop_ups.PopUpPreferences.control_checkbox_toggled" title="Link to this definition">¶</a></dt>
-<dd><p>Check if the user really wants to change the controller version.</p>
 </dd></dl>
 
 <dl class="py method">

@@ -5,17 +5,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>populse_mia.user_interface.pipeline_manager.pipeline_editor &#8212; populse_mia 3.0.0-dev+02f94ee5 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=f63d8bfa" />
+    <title>populse_mia.user_interface.pipeline_manager.pipeline_editor &#8212; populse_mia 3.0.0-dev+95368269 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=47202671" />
     <link rel="stylesheet" type="text/css" href="../_static/haiku.css?v=fce32b03" />
-    <script src="../_static/documentation_options.js?v=414df962"></script>
+    <script src="../_static/documentation_options.js?v=f7e85d30"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" /> 
   </head><body>
       <div class="header" role="banner"><h1 class="heading"><a href="../index.html">
-          <span>populse_mia 3.0.0-dev+02f94ee5 documentation</span></a></h1>
+          <span>populse_mia 3.0.0-dev+95368269 documentation</span></a></h1>
         <h2 class="heading"><span>populse_mia.user_interface.pipeline_manager.pipeline_editor</span></h2>
       </div>
       <div class="topnav" role="navigation" aria-label="Top">
@@ -78,7 +78,7 @@ handles persistence (save/export) and undo/redo history management.</p>
 been modified.</p></li>
 <li><p>del_node: Deletes a node.</p></li>
 <li><p>export_node_plugs: Exports all the plugs of a node.</p></li>
-<li><p>get_current_filename: Returns the relative path the pipeline was
+<li><p>get_current_filename: Returns the absolute path the pipeline was
 last saved to. Empty if never saved.</p></li>
 <li><p>save_pipeline: Saves the pipeline.</p></li>
 <li><p>update_history: Updates the history for undos and redos.</p></li>
@@ -392,14 +392,17 @@ inputs without links_from).</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="populse_mia.user_interface.pipeline_manager.pipeline_editor.PipelineEditor.get_current_filename">
 <span class="sig-name descname"><span class="pre">get_current_filename</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/populse_mia/user_interface/pipeline_manager/pipeline_editor.html#PipelineEditor.get_current_filename"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#populse_mia.user_interface.pipeline_manager.pipeline_editor.PipelineEditor.get_current_filename" title="Link to this definition">¶</a></dt>
-<dd><p>Return the relative path to the last saved pipeline file.</p>
-<p>Returns the relative path from the current working directory to the
-file where this pipeline was most recently saved. If the pipeline has
-never been saved, returns an empty string.</p>
+<dd><p>Return the absolute path to the last saved pipeline file.</p>
+<p>Returns the absolute path to the file where this pipeline was most
+recently saved. If the pipeline has never been saved, returns an empty
+string.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>(str) Relative path to the pipeline file, or empty string if
-never saved.</p>
+<dd class="field-odd"><p>Absolute path to the pipeline file, or empty string if never
+saved.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3.10/library/stdtypes.html#str" title="(in Python v3.10)">str</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -796,7 +799,7 @@ between pipelines.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="populse_mia.user_interface.pipeline_manager.pipeline_editor.PipelineEditorTabs.get_current_filename">
 <span class="sig-name descname"><span class="pre">get_current_filename</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/populse_mia/user_interface/pipeline_manager/pipeline_editor.html#PipelineEditorTabs.get_current_filename"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#populse_mia.user_interface.pipeline_manager.pipeline_editor.PipelineEditorTabs.get_current_filename" title="Link to this definition">¶</a></dt>
-<dd><p>Return the relative path of the file last saved in the current editor.</p>
+<dd><p>Return the path of the file last saved in the current editor.</p>
 <p>If the pipeline has never been saved, the current tab title is
 returned.</p>
 <dl class="field-list simple">
@@ -909,9 +912,8 @@ or None if the tab is not found.</p>
 <dt class="sig sig-object py" id="populse_mia.user_interface.pipeline_manager.pipeline_editor.PipelineEditorTabs.get_filename_by_index">
 <span class="sig-name descname"><span class="pre">get_filename_by_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/populse_mia/user_interface/pipeline_manager/pipeline_editor.html#PipelineEditorTabs.get_filename_by_index"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#populse_mia.user_interface.pipeline_manager.pipeline_editor.PipelineEditorTabs.get_filename_by_index" title="Link to this definition">¶</a></dt>
 <dd><p>Get the filename for the pipeline at the specified editor index.</p>
-<p>Returns the relative path to the file where the pipeline was last
-saved. If the pipeline has never been saved, returns the tab title
-instead.</p>
+<p>Returns the path to the file where the pipeline was last saved. If the
+pipeline has never been saved, returns the tab title instead.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>idx</strong> (<a class="reference external" href="https://docs.python.org/3.10/library/functions.html#int" title="(in Python v3.10)"><em>int</em></a>) – The zero-based index of the editor tab.</p>
@@ -955,7 +957,7 @@ found.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>filename</strong> (<a class="reference external" href="https://docs.python.org/3.10/library/stdtypes.html#str" title="(in Python v3.10)"><em>str</em></a>) – The pipeline filename to search for. Can be an
-absolute or relative path; will be normalized to relative.</p>
+absolute or relative path; will be normalized to absolute.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The zero-based index of the matching tab, or None if
