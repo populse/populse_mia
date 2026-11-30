@@ -24,6 +24,7 @@ from .cli_args import parse_args
 from .install.mia_install import run_installer
 from .logging_config import configure_logging
 from .main import main
+from .utils import check_python_version
 
 __all__ = ["run"]
 
@@ -36,8 +37,9 @@ def run():
 
     Parse the command-line arguments, configure logging, and either launch the
     application or run the 'Installation and Repair' mode.
-
     """
+    # Ensure the Python version is compatible with the application
+    check_python_version()
     args = parse_args()
     configure_logging(
         log_in_stdout=args.log_in_stdout,

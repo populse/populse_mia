@@ -248,6 +248,13 @@ def main(args):
                         sys.modules[name].__version__,
                     )
 
+                except RuntimeError as e:
+                    logger.error("%s", e)
+                    msg = "Stopping Mia..."
+                    logger.info(msg)
+                    print("\n" + msg + "\n")
+                    sys.exit(1)
+
                 except (ModuleNotFoundError, AttributeError):
 
                     # Version is not found.
@@ -394,6 +401,7 @@ def main(args):
         verify_setup,
     )
 
+    check_python_version()
     verify_setup(Config, dev_mode=DEV_MODE, pypath=list(map(str, pypath)))
     verify_processes(
         sys.modules["nipype"].__version__,
@@ -401,7 +409,6 @@ def main(args):
         sys.modules["capsul"].__version__,
         Config,
     )
-    check_python_version()
     cwd = os.getcwd()
 
     with tempfile.TemporaryDirectory() as temp_work_dir:
@@ -447,7 +454,7 @@ if __name__ == "__main__":
         log_level=args.log_level,
     )
     msg = "Starting Mia..."
-    print(msg)
+    print("\n" + msg + "\n")
     logger.info(msg)
     logger.info("Python version: %s", sys.version)
     logger.info("Python executable: %s", sys.executable)

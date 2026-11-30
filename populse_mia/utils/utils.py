@@ -291,16 +291,22 @@ def _is_valid_date(date_str, date_format):
 
 def check_python_version():
     """
-    Checks if the Python version is at least 3.10.
+    Checks whether the current Python version meets the minimum requirement.
 
-    :raises RuntimeError: If the Python version is lower than 3.10.
+    Exits the application with an error message if the Python version is
+    lower than 3.10.
     """
+    min_version = (3, 10)
 
-    if sys.version_info[:2] < (3, 10):
-        raise RuntimeError(
-            f"Mia requires Python >= 3.10 (current version: "
-            f"{sys.version_info.major}.{sys.version_info.minor})."
+    if tuple(sys.version_info[:2]) < min_version:
+        msg = (
+            "populse_mia requires Python >= 3.10, "
+            f"but Python {sys.version.split()[0]} is currently being used. "
+            "Please upgrade your Python installation."
         )
+        print("\n" + msg + "\n")
+        logging.error(msg)
+        sys.exit(1)
 
 
 def check_value_type(value, value_type, is_subvalue=False):
