@@ -99,8 +99,22 @@ jobs:
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
 
-          ssh-keyscan -H gricad-gitlab.univ-grenoble-alpes.fr \
-            >> ~/.ssh/known_hosts
+          for attempt in 1 2 3; do
+            echo "SSH key scan attempt $attempt/3"
+
+            if ssh-keyscan -H -T 10 \
+                gricad-gitlab.univ-grenoble-alpes.fr \
+                >> ~/.ssh/known_hosts 2>/dev/null; then
+              break
+            fi
+
+            if [ "$attempt" -eq 3 ]; then
+              echo "Unable to retrieve GRICAD GitLab SSH host key"
+              exit 1
+            fi
+
+            sleep 5
+          done
 
           chmod 644 ~/.ssh/known_hosts
 
