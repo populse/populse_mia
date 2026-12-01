@@ -111,7 +111,7 @@ def run_installer():
     process terminates with an error message describing how to retry the
     installation.
     """
-    msg = "Please wait, Install & Repair mode in progress..."
+    msg = "Please wait, Install mode in progress..."
     print("\n" + msg + "\n")
     logger.info(msg)
     # List of required packages
@@ -163,7 +163,7 @@ def run_installer():
         sys.exit(
             f"\n{e}...\n\nPython package environment was not correctly "
             "updated!\n\nPlease retry by running:\n"
-            "    python3 -m populse_mia -i\n\n"
+            "    python3 -m populse_mia --install\n\n"
             "If the issue persists, try installing the module manually "
             "(python3 -m pip install module).\n"
         )

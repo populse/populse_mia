@@ -61,7 +61,7 @@ def run():
     if args.install:
         run_installer()
         msg = "Stopping Mia..."
-        logger.info("Stopping Populse Mia...")
+        logger.info(msg)
         print("\n" + msg + "\n")
         return
 

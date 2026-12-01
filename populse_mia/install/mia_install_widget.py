@@ -110,7 +110,7 @@ class MIAInstallWidget(QtWidgets.QWidget):
         middle_layout.addStretch()
         # Configuration path
         self.mia_config_path_label = QtWidgets.QLabel(
-            "Mia configuration path:"
+            "Path to the directory containing Mia's configuration information:"
         )
         self.mia_config_path_choice = QtWidgets.QLineEdit(
             str(Path.home() / ".populse_mia")
@@ -121,11 +121,9 @@ class MIAInstallWidget(QtWidgets.QWidget):
         )
         self.mia_config_path_info = self._create_info_button(
             "Three folders will be created in the selected folder:\n"
-            "    - usr/properties: Containing Mia's configuration and "
-            "                      resources files.\n"
+            "    - usr/properties: Containing Mia's configuration files.\n"
             "    - usr/processes: Containing personal pipelines and bricks.\n"
-            "    - usr/MRIFileManager: Containing the data converter used in "
-            "                          Mia.\n"
+            "    - usr/mri_conv: Containing the data converter used in Mia.\n"
             "    - usr/mia_resources: Containing reference data (ROI,"
             "                         templates, etc.).\n"
         )
@@ -211,7 +209,7 @@ class MIAInstallWidget(QtWidgets.QWidget):
         self.matlab_browse = QtWidgets.QPushButton("Browse")
         self.matlab_browse.clicked.connect(self.browse_matlab)
         self.matlab_standalone_label = QtWidgets.QLabel(
-            "Matlab standalone " "path:"
+            "Matlab standalone path:"
         )
         self.matlab_standalone_choice = QtWidgets.QLineEdit()
         self.matlab_standalone_browse = QtWidgets.QPushButton("Browse")
