@@ -122,7 +122,7 @@ PLATFORMS = "OS Independent"
 REQUIRES = [
     "argon2-cffi==25.1.0",
     "capsul>=2.6.0,<3.0.0",
-    "cryptography",
+    "cryptography==50.0.2",
     "matplotlib",
     "mia-processes>=2.7.0,<3.0.0",
     "nibabel",
