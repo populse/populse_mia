@@ -1109,7 +1109,7 @@ class Config:
             )
 
         try:
-            encrypted_data = config_path.read_bytes()
+            encrypted_data = b"".join(config_path.read_bytes().split())
             decrypted_data = fernet.decrypt(encrypted_data)
 
             # For YAML versions >= 5.1, use FullLoader for better security

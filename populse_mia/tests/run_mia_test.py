@@ -41,6 +41,7 @@ if sys.platform.startswith("linux"):
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from collections import namedtuple
+from cryptography.fernet import Fernet
 from datetime import datetime
 from packaging import version
 from pathlib import Path
@@ -244,7 +245,10 @@ from populse_mia.data_manager.project import Project  # noqa: E402
 from populse_mia.data_manager.project_properties import (  # noqa: E402
     SavedProjects,
 )
-from populse_mia.software_properties import Config  # noqa: E402
+from populse_mia.software_properties import (  # noqa: E402
+    ENCRYPTION_KEY,
+    Config,
+)
 from populse_mia.user_interface.data_browser.modify_table import (  # noqa: E402, E501
     ModifyTable,
 )
@@ -848,26 +852,33 @@ class TestMIACase(unittest.TestCase):
                 )
 
         if not os.path.exists(os.path.join(properties_dir, "config.yml")):
+            DEFAULT_CONFIG = (
+                "auto_save: false\n"
+                "background_color: ''\n"
+                "chain_cursors: false\n"
+                "max_projects: 5\n"
+                "name: MIA\n"
+                "nb_slices_max: '10'\n"
+                "opened_projects: []\n"
+                "show_all_slices: false\n"
+                "text_color: ''\n"
+                "thumbnail_tag: SequenceName\n"
+                "use_matlab: false\n"
+                "use_spm: false\n"
+                "use_spm_standalone: false\n"
+                "user_mode: true\n"
+            )
+            token = (
+                Fernet(ENCRYPTION_KEY)
+                .encrypt(DEFAULT_CONFIG.encode())
+                .decode()
+            )
             with open(
                 os.path.join(properties_dir, "config.yml"),
                 "w",
                 encoding="utf8",
             ) as configfile:
-                yaml.dump(
-                    "gAAAAABd79UO5tVZSRNqnM5zzbl0KDd7Y98KCSKCNizp9aDq"
-                    "ADs9dAQHJFbmOEX2QL_jJUHOTBfFFqa3OdfwpNLbvWNU_rR0"
-                    "VuT1ZdlmTYv4wwRjhlyPiir7afubLrLK4Jfk84OoOeVtR0a5"
-                    "a0k0WqPlZl-y8_Wu4osHeQCfeWFKW5EWYF776rWgJZsjn3fx"
-                    "Z-V2g5aHo-Q5aqYi2V1Kc-kQ9ZwjFBFbXNa1g9nHKZeyd3ve"
-                    "6p3RUSELfUmEhS0eOWn8i-7GW1UGa4zEKCsoY6T19vrimiuR"
-                    "Vy-DTmmgzbbjGkgmNxB5MvEzs0BF2bAcina_lKR-yeICuIqp"
-                    "TSOBfgkTDcB0LVPBoQmogUVVTeCrjYH9_llFTJQ3ZtKZLdeS"
-                    "tFR5Y2I2ZkQETi6m-0wmUDKf-KRzmk6sLRK_oz6GmuTAN8A5"
-                    "1au2v1M=",
-                    configfile,
-                    default_flow_style=False,
-                    allow_unicode=True,
-                )
+                configfile.write(token + "\n")
 
             # processes/User_processes folder management / initialisation:
             user_processes_dir = os.path.join(
