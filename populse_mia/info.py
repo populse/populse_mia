@@ -120,7 +120,7 @@ CLASSIFIERS = CLASSIFIERS
 PLATFORMS = "OS Independent"
 
 REQUIRES = [
-    "argon2-cffi==25.1.0",
+    "argon2-cffi",
     "capsul>=2.6.0,<3.0.0",
     "cryptography",
     "matplotlib",
@@ -135,8 +135,8 @@ REQUIRES = [
     "scikit-image",
     "scipy",
     "snakeviz",
-    "soma-base>=5.0",
-    "soma-workflow>=3.2",
+    "soma-base>=6.0",
+    "soma-workflow>=6.0",
     "six>=1.13",
     "tomli",
     "traits",
