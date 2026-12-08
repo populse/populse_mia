@@ -95,27 +95,12 @@ jobs:
 
       - name: Configure GitLab SSH access
         shell: bash
+        env:
+          GRICAD_GITLAB_KNOWN_HOSTS: ${{ secrets.GRICAD_GITLAB_KNOWN_HOSTS }}
         run: |
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
-
-          for attempt in 1 2 3; do
-            echo "SSH key scan attempt $attempt/3"
-
-            if ssh-keyscan -H -T 10 \
-                gricad-gitlab.univ-grenoble-alpes.fr \
-                >> ~/.ssh/known_hosts 2>/dev/null; then
-              break
-            fi
-
-            if [ "$attempt" -eq 3 ]; then
-              echo "Unable to retrieve GRICAD GitLab SSH host key"
-              exit 1
-            fi
-
-            sleep 5
-          done
-
+          echo "$GRICAD_GITLAB_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 644 ~/.ssh/known_hosts
 
       # 6. Download the unit-test data.
