@@ -629,7 +629,6 @@ class MIAInstallWidget(QtWidgets.QWidget):
             - In case of an exception (e.g., MATLAB is not installed), prints
               a message and returns an empty string.
         """
-        return_value = ""
 
         try:
             out = subprocess.check_output(
@@ -640,30 +639,29 @@ class MIAInstallWidget(QtWidgets.QWidget):
                     "-nodesktop",
                     "-r",
                     "disp(matlabroot);exit",
-                ]
+                ],
+                text=True,
+                stderr=subprocess.DEVNULL,
             )
-            out_split = out.split()
-            valid_lines = [line for line in out_split if os.path.isdir(line)]
 
-            if len(valid_lines) == 1:
-                matlab_p = valid_lines[0].decode("utf-8")
-                return_v_linux = os.path.join(matlab_p, "bin", "matlab")
-                return_v_windows = os.path.join(matlab_p, "bin", "matlab.exe")
+            for line in out.splitlines():
+                line = line.strip()
 
-                if os.path.isfile(return_v_linux):
-                    self.matlab_path = matlab_p
-                    return_value = return_v_linux
+                if os.path.isdir(line):
 
-                elif os.path.isfile(return_v_windows):
-                    self.matlab_path = matlab_p
-                    return_value = return_v_windows
+                    for exe_name in ("matlab", "matlab.exe", "MATLAB.exe"):
+                        exe = os.path.join(line, "bin", exe_name)
+
+                        if os.path.isfile(exe):
+                            self.matlab_path = line
+                            return exe
 
         except Exception as exc:
             logger.warning(
                 "The MATLAB path could not be determined automatically:\n%s",
                 exc,
             )
-        return return_value
+        return ""
 
     def install(self):
         """
