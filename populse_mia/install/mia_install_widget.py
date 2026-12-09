@@ -277,6 +277,122 @@ class MIAInstallWidget(QtWidgets.QWidget):
         v_box_spm.addLayout(h_box_use_spm_standalone)
         v_box_spm.addLayout(v_box_spm_standalone_path)
         self.groupbox_spm.setLayout(v_box_spm)
+
+        # Groupbox "FSL"
+        self.groupbox_fsl = QtWidgets.QGroupBox("FSL")
+        self.use_fsl_label = QtWidgets.QLabel("Use FSL")
+        self.use_fsl_checkbox = QtWidgets.QCheckBox("", self)
+        self.fsl_label = QtWidgets.QLabel("FSL path:")
+        self.fsl_choice = QtWidgets.QLineEdit()
+        self.fsl_browse = QtWidgets.QPushButton("Browse")
+        self.fsl_browse.clicked.connect(self.browse_fsl)
+        h_box_use_fsl = QtWidgets.QHBoxLayout()
+        h_box_use_fsl.addWidget(self.use_fsl_checkbox)
+        h_box_use_fsl.addWidget(self.use_fsl_label)
+        h_box_use_fsl.addStretch(1)
+        h_box_fsl_path = QtWidgets.QHBoxLayout()
+        h_box_fsl_path.addWidget(self.fsl_choice)
+        h_box_fsl_path.addWidget(self.fsl_browse)
+        v_box_fsl_path = QtWidgets.QVBoxLayout()
+        v_box_fsl_path.addWidget(self.fsl_label)
+        v_box_fsl_path.addLayout(h_box_fsl_path)
+        v_box_fsl = QtWidgets.QVBoxLayout()
+        v_box_fsl.addLayout(h_box_use_fsl)
+        v_box_fsl.addLayout(v_box_fsl_path)
+        self.groupbox_fsl.setLayout(v_box_fsl)
+
+        # Groupbox "AFNI"
+        self.groupbox_afni = QtWidgets.QGroupBox("AFNI")
+        self.use_afni_label = QtWidgets.QLabel("Use AFNI")
+        self.use_afni_checkbox = QtWidgets.QCheckBox("", self)
+        self.afni_label = QtWidgets.QLabel("AFNI path:")
+        self.afni_choice = QtWidgets.QLineEdit()
+        self.afni_browse = QtWidgets.QPushButton("Browse")
+        self.afni_browse.clicked.connect(self.browse_afni)
+        h_box_use_afni = QtWidgets.QHBoxLayout()
+        h_box_use_afni.addWidget(self.use_afni_checkbox)
+        h_box_use_afni.addWidget(self.use_afni_label)
+        h_box_use_afni.addStretch(1)
+        h_box_afni_path = QtWidgets.QHBoxLayout()
+        h_box_afni_path.addWidget(self.afni_choice)
+        h_box_afni_path.addWidget(self.afni_browse)
+        v_box_afni_path = QtWidgets.QVBoxLayout()
+        v_box_afni_path.addWidget(self.afni_label)
+        v_box_afni_path.addLayout(h_box_afni_path)
+        v_box_afni = QtWidgets.QVBoxLayout()
+        v_box_afni.addLayout(h_box_use_afni)
+        v_box_afni.addLayout(v_box_afni_path)
+        self.groupbox_afni.setLayout(v_box_afni)
+
+        # Groupbox "ANTS"
+        self.groupbox_ants = QtWidgets.QGroupBox("ANTS")
+        self.use_ants_label = QtWidgets.QLabel("Use ANTS")
+        self.use_ants_checkbox = QtWidgets.QCheckBox("", self)
+        self.ants_label = QtWidgets.QLabel("ANTS path:")
+        self.ants_choice = QtWidgets.QLineEdit()
+        self.ants_browse = QtWidgets.QPushButton("Browse")
+        self.ants_browse.clicked.connect(self.browse_ants)
+        h_box_use_ants = QtWidgets.QHBoxLayout()
+        h_box_use_ants.addWidget(self.use_ants_checkbox)
+        h_box_use_ants.addWidget(self.use_ants_label)
+        h_box_use_ants.addStretch(1)
+        h_box_ants_path = QtWidgets.QHBoxLayout()
+        h_box_ants_path.addWidget(self.ants_choice)
+        h_box_ants_path.addWidget(self.ants_browse)
+        v_box_ants_path = QtWidgets.QVBoxLayout()
+        v_box_ants_path.addWidget(self.ants_label)
+        v_box_ants_path.addLayout(h_box_ants_path)
+        v_box_ants = QtWidgets.QVBoxLayout()
+        v_box_ants.addLayout(h_box_use_ants)
+        v_box_ants.addLayout(v_box_ants_path)
+        self.groupbox_ants.setLayout(v_box_ants)
+
+        # Groupbox "FreeSurfer"
+        self.groupbox_freesurfer = QtWidgets.QGroupBox("FreeSurfer")
+        self.use_freesurfer_label = QtWidgets.QLabel("Use FreeSurfer")
+        self.use_freesurfer_checkbox = QtWidgets.QCheckBox("", self)
+        self.freesurfer_label = QtWidgets.QLabel("FreeSurfer path:")
+        self.freesurfer_choice = QtWidgets.QLineEdit()
+        self.freesurfer_browse = QtWidgets.QPushButton("Browse")
+        self.freesurfer_browse.clicked.connect(self.browse_freesurfer)
+        h_box_use_freesurfer = QtWidgets.QHBoxLayout()
+        h_box_use_freesurfer.addWidget(self.use_freesurfer_checkbox)
+        h_box_use_freesurfer.addWidget(self.use_freesurfer_label)
+        h_box_use_freesurfer.addStretch(1)
+        h_box_freesurfer_path = QtWidgets.QHBoxLayout()
+        h_box_freesurfer_path.addWidget(self.freesurfer_choice)
+        h_box_freesurfer_path.addWidget(self.freesurfer_browse)
+        v_box_freesurfer_path = QtWidgets.QVBoxLayout()
+        v_box_freesurfer_path.addWidget(self.freesurfer_label)
+        v_box_freesurfer_path.addLayout(h_box_freesurfer_path)
+        v_box_freesurfer = QtWidgets.QVBoxLayout()
+        v_box_freesurfer.addLayout(h_box_use_freesurfer)
+        v_box_freesurfer.addLayout(v_box_freesurfer_path)
+        self.groupbox_freesurfer.setLayout(v_box_freesurfer)
+
+        # Groupbox "MRtrix"
+        self.groupbox_mrtrix = QtWidgets.QGroupBox("MRtrix")
+        self.use_mrtrix_label = QtWidgets.QLabel("Use MRtrix")
+        self.use_mrtrix_checkbox = QtWidgets.QCheckBox("", self)
+        self.mrtrix_label = QtWidgets.QLabel("MRtrix path:")
+        self.mrtrix_choice = QtWidgets.QLineEdit()
+        self.mrtrix_browse = QtWidgets.QPushButton("Browse")
+        self.mrtrix_browse.clicked.connect(self.browse_mrtrix)
+        h_box_use_mrtrix = QtWidgets.QHBoxLayout()
+        h_box_use_mrtrix.addWidget(self.use_mrtrix_checkbox)
+        h_box_use_mrtrix.addWidget(self.use_mrtrix_label)
+        h_box_use_mrtrix.addStretch(1)
+        h_box_mrtrix_path = QtWidgets.QHBoxLayout()
+        h_box_mrtrix_path.addWidget(self.mrtrix_choice)
+        h_box_mrtrix_path.addWidget(self.mrtrix_browse)
+        v_box_mrtrix_path = QtWidgets.QVBoxLayout()
+        v_box_mrtrix_path.addWidget(self.mrtrix_label)
+        v_box_mrtrix_path.addLayout(h_box_mrtrix_path)
+        v_box_mrtrix = QtWidgets.QVBoxLayout()
+        v_box_mrtrix.addLayout(h_box_use_mrtrix)
+        v_box_mrtrix.addLayout(v_box_mrtrix_path)
+        self.groupbox_mrtrix.setLayout(v_box_mrtrix)
+
         # Final layout
         qradiobutton_layout = QtWidgets.QVBoxLayout()
         qradiobutton_layout.addLayout(h_box_install_target)
@@ -287,11 +403,18 @@ class MIAInstallWidget(QtWidgets.QWidget):
         h_box_matlab_spm = QtWidgets.QHBoxLayout()
         h_box_matlab_spm.addWidget(self.groupbox_matlab)
         h_box_matlab_spm.addWidget(self.groupbox_spm)
+        v_box_neuro_tools = QtWidgets.QVBoxLayout()
+        v_box_neuro_tools.addWidget(self.groupbox_fsl)
+        v_box_neuro_tools.addWidget(self.groupbox_afni)
+        v_box_neuro_tools.addWidget(self.groupbox_ants)
+        v_box_neuro_tools.addWidget(self.groupbox_freesurfer)
+        v_box_neuro_tools.addWidget(self.groupbox_mrtrix)
         self.global_layout = QtWidgets.QVBoxLayout()
         self.global_layout.addLayout(middle_layout)
         self.global_layout.addStretch(1)
         self.global_layout.addLayout(h_box_mode_paths)
         self.global_layout.addLayout(h_box_matlab_spm)
+        self.global_layout.addLayout(v_box_neuro_tools)
         self.global_layout.addLayout(h_box_buttons)
         self.setLayout(self.global_layout)
         self.setWindowTitle("Mia installation")
@@ -326,6 +449,46 @@ class MIAInstallWidget(QtWidgets.QWidget):
 
         self.use_spm_checkbox.setChecked(False)
         self.use_spm_standalone_checkbox.setChecked(False)
+
+        neuro_tools = (
+            (
+                self.use_fsl_checkbox,
+                (self.fsl_choice, self.fsl_label, self.fsl_browse),
+            ),
+            (
+                self.use_afni_checkbox,
+                (self.afni_choice, self.afni_label, self.afni_browse),
+            ),
+            (
+                self.use_ants_checkbox,
+                (self.ants_choice, self.ants_label, self.ants_browse),
+            ),
+            (
+                self.use_freesurfer_checkbox,
+                (
+                    self.freesurfer_choice,
+                    self.freesurfer_label,
+                    self.freesurfer_browse,
+                ),
+            ),
+            (
+                self.use_mrtrix_checkbox,
+                (self.mrtrix_choice, self.mrtrix_label, self.mrtrix_browse),
+            ),
+        )
+
+        for checkbox, widgets in neuro_tools:
+            checkbox.setChecked(False)
+
+            for widget in widgets:
+                widget.setDisabled(True)
+
+            checkbox.stateChanged.connect(
+                lambda _state, cb=checkbox, ws=widgets: self._set_tool_widgets_enabled(  # noqa: E501
+                    cb, ws
+                )
+            )
+
         # Signals
         self.use_matlab_checkbox.stateChanged.connect(self.use_matlab_changed)
         self.use_spm_checkbox.stateChanged.connect(self.use_spm_changed)
@@ -333,12 +496,29 @@ class MIAInstallWidget(QtWidgets.QWidget):
             self.use_spm_standalone_changed
         )
 
+    def _browse_into(self, line_edit, title):
+        """
+        Opens a folder dialog and writes the selected path into a line edit.
+
+        :param line_edit: The line edit receiving the selected path.
+        :type line_edit: QtWidgets.QLineEdit
+        :param title: The dialog window title.
+        :type title: str
+
+        Note:
+            - If the dialog is cancelled, `line_edit` is left unchanged.
+        """
+        path = QtWidgets.QFileDialog.getExistingDirectory(self, title)
+
+        if path:
+            line_edit.setText(path)
+
     def _create_info_button(self, tooltip: str) -> QtWidgets.QPushButton:
         """
         Return a circular information button with the given tooltip.
 
         :param tooltip: The tooltip text to display when hovering over the
-            button.
+         button.
         :type tooltip: str
 
         :return: A QPushButton configured as an information button.
@@ -356,6 +536,79 @@ class MIAInstallWidget(QtWidgets.QWidget):
         button.setToolTip(tooltip)
 
         return button
+
+    def _set_tool_widgets_enabled(self, checkbox, widgets):
+        """
+        Enables or disables a tool's path widgets based on its checkbox.
+
+        :param checkbox: The "Use <tool>" checkbox driving the state.
+        :type checkbox: QtWidgets.QCheckBox
+        :param widgets: The widgets to enable/disable (path field, label,
+         browse button).
+        :type widgets: iterable of QtWidgets.QWidget
+
+        Note:
+            - Widgets are enabled when the checkbox is checked, disabled
+              otherwise.
+        """
+        enabled = checkbox.isChecked()
+
+        for widget in widgets:
+            widget.setEnabled(enabled)
+
+    def browse_afni(self):
+        """
+        Opens a folder dialog and stores the selected AFNI path.
+
+        Launches a directory selection dialog via `_browse_into` and writes
+        the chosen path into `afni_choice`. Cancelling leaves the current
+        text unchanged.
+
+        Note:
+            - The path is stored as plain text in `self.afni_choice`.
+        """
+        self._browse_into(self.afni_choice, "Select AFNI installation folder")
+
+    def browse_ants(self):
+        """
+        Opens a folder dialog and stores the selected ANTS path.
+
+        Launches a directory selection dialog via `_browse_into` and writes
+        the chosen path into `ants_choice`. Cancelling leaves the current
+        text unchanged.
+
+        Note:
+            - The path is stored as plain text in `self.ants_choice`.
+        """
+        self._browse_into(self.ants_choice, "Select ANTS installation folder")
+
+    def browse_fsl(self):
+        """
+        Opens a folder dialog and stores the selected FSL path.
+
+        Launches a directory selection dialog via `_browse_into` and writes
+        the chosen path into `fsl_choice`. Cancelling leaves the current
+        text unchanged.
+
+        Note:
+            - The path is stored as plain text in `self.fsl_choice`.
+        """
+        self._browse_into(self.fsl_choice, "Select FSL installation folder")
+
+    def browse_freesurfer(self):
+        """
+        Opens a folder dialog and stores the selected FreeSurfer path.
+
+        Launches a directory selection dialog via `_browse_into` and writes
+        the chosen path into `freesurfer_choice`. Cancelling leaves the
+        current text unchanged.
+
+        Note:
+            - The path is stored as plain text in `self.freesurfer_choice`.
+        """
+        self._browse_into(
+            self.freesurfer_choice, "Select FreeSurfer installation folder"
+        )
 
     def browse_matlab(self):
         """
@@ -430,6 +683,18 @@ class MIAInstallWidget(QtWidgets.QWidget):
 
         if folder_name:
             self.mia_config_path_choice.setText(folder_name)
+
+    def browse_mrtrix(self):
+        """
+        Opens a folder dialog and stores the selected MRtrix path.
+
+        Launches a directory selection dialog via `_browse_into` and writes
+        the chosen path into `mrtrix_choice`. Cancelling leaves the current
+        text unchanged.
+        """
+        self._browse_into(
+            self.mrtrix_choice, "Select MRtrix installation folder"
+        )
 
     def browse_projects_path(self):
         """
